@@ -128,7 +128,7 @@ function StatCard({ title, value, description, icon: Icon, color }) {
         </div>
 
         <div
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/[0.04] ${color}`}
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/4 ${color}`}
         >
           <Icon size={19} strokeWidth={1.8} />
         </div>
@@ -475,7 +475,7 @@ function ActivityLogPage() {
               </p>
             </div>
 
-            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/10 bg-emerald-500/[0.06] px-3 py-1.5">
+            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/10 bg-emerald-500/6 px-3 py-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
 
               <span className="text-[10px] font-semibold tracking-wide text-emerald-400">
@@ -487,7 +487,7 @@ function ActivityLogPage() {
           {/* Error */}
 
           {error && (
-            <div className="m-4 flex items-start gap-3 rounded-lg border border-red-500/20 bg-red-500/[0.06] p-4 text-[12px] text-red-300">
+            <div className="m-4 flex items-start gap-3 rounded-lg border border-red-500/20 bg-red-500/6 p-4 text-[12px] text-red-300">
               <AlertTriangle
                 size={17}
                 className="mt-0.5 shrink-0"
@@ -508,7 +508,7 @@ function ActivityLogPage() {
           {/* Table */}
 
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[1050px] text-left">
+            <table className="w-full min-w-262.5 text-left">
 
               <thead className="border-b border-[#263044] bg-[#101827]">
                 <tr>
@@ -576,16 +576,16 @@ function ActivityLogPage() {
 
                         <td className="px-5 py-4">
                           <div className="flex items-center gap-3">
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-violet-500/15 bg-violet-500/[0.09] text-[11px] font-bold text-violet-300">
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-violet-500/15 bg-violet-500/9 text-[11px] font-bold text-violet-300">
                               {getInitials(item.actorName)}
                             </div>
 
                             <div className="min-w-0">
-                              <p className="max-w-[170px] truncate text-[12px] font-semibold text-slate-200">
+                              <p className="max-w-42.5 truncate text-[12px] font-semibold text-slate-200">
                                 {item.actorName || "Unknown visitor"}
                               </p>
 
-                              <p className="mt-1 max-w-[170px] truncate text-[11px] text-slate-500">
+                              <p className="mt-1 max-w-42.5 truncate text-[11px] text-slate-500">
                                 {item.actorEmail || "No email"}
                               </p>
 
@@ -605,7 +605,7 @@ function ActivityLogPage() {
                             {formatLabel(item.action || "activity")}
                           </p>
 
-                          <p className="mt-1 max-w-[260px] text-[11px] leading-[1.6] text-slate-500">
+                          <p className="mt-1 max-w-65 text-[11px] leading-[1.6] text-slate-500">
                             {item.description || "No description available"}
                           </p>
 
