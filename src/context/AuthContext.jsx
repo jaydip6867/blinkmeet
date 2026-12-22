@@ -8,7 +8,7 @@ import React, {
 } from "react";
 import { io } from "socket.io-client";
 
-import { apiRequest, getToken, setToken } from "../lib/api";
+import { API_BASE_URL, apiRequest, getToken, setToken } from "../lib/api";
 import { auth, signOut } from "../config/firebase";
 
 const AuthContext = createContext(null);
@@ -22,7 +22,7 @@ export function AuthProvider({ children }) {
   const connectSocket = useCallback((token) => {
     if (!token) return null;
 
-    const s = io({
+    const s = io(API_BASE_URL || undefined, {
       auth: { token },
       transports: ["websocket", "polling"],
     });

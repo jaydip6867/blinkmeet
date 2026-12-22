@@ -23,37 +23,9 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import { apiRequest } from "../../lib/api";
 import { canAccessPage } from "../../config/navigation";
+import { DEFAULT_AVATAR } from "../../lib/avatars";
+import { UserAvatar } from "../common/UserAvatar";
 import { MobileNavigation } from "./MobileNavigation";
-
-import avatar1 from "../../assets/avtar/avatar1.png";
-import avatar2 from "../../assets/avtar/avatar2.png";
-import avatar3 from "../../assets/avtar/avatar3.png";
-import avatar4 from "../../assets/avtar/avatar4.png";
-import avatar5 from "../../assets/avtar/avatar5.png";
-import avatar6 from "../../assets/avtar/avatar6.png";
-import avatar7 from "../../assets/avtar/avatar7.png";
-import avatar8 from "../../assets/avtar/avatar8.png";
-import avatar9 from "../../assets/avtar/avatar9.png";
-import avatar10 from "../../assets/avtar/avatar10.png";
-import avatar11 from "../../assets/avtar/avatar11.png";
-import avatar12 from "../../assets/avtar/avatar12.png";
-import avatar13 from "../../assets/avtar/avatar13.png";
-
-const AVATARS = {
-  "avatar1.png": avatar1,
-  "avatar2.png": avatar2,
-  "avatar3.png": avatar3,
-  "avatar4.png": avatar4,
-  "avatar5.png": avatar5,
-  "avatar6.png": avatar6,
-  "avatar7.png": avatar7,
-  "avatar8.png": avatar8,
-  "avatar9.png": avatar9,
-  "avatar10.png": avatar10,
-  "avatar11.png": avatar11,
-  "avatar12.png": avatar12,
-  "avatar13.png": avatar13,
-};
 
 export function Navbar({
   showAdminNav = true,
@@ -368,10 +340,12 @@ export function Navbar({
                 to="/profile"
                 className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
               >
-                <img
-                  src={AVATARS[user.avatar] || avatar1}
-                  alt="Profile avatar"
-                  className="h-6 w-6 rounded-full border border-slate-600 object-cover"
+                <UserAvatar
+                  user={user}
+                  sizeClass="h-6 w-6"
+                  textClass="text-[11px]"
+                  className="border border-slate-600"
+                  fallbackSrc={DEFAULT_AVATAR}
                 />
 
                 <span className="max-w-[92px] truncate">
@@ -480,15 +454,11 @@ export function Navbar({
                             className="flex items-center justify-between gap-2 p-3.5 hover:bg-slate-800/60"
                           >
                             <div className="flex min-w-0 items-center gap-2.5">
-                              <div
-                                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
-                                style={{
-                                  backgroundColor:
-                                    item.viewer.avatarColor || "#53429b",
-                                }}
-                              >
-                                {item.viewer.name?.[0]?.toUpperCase() || "U"}
-                              </div>
+                              <UserAvatar
+                                user={item.viewer}
+                                sizeClass="h-8 w-8"
+                                textClass="text-xs"
+                              />
 
                               <div className="min-w-0">
                                 <p className="truncate text-xs font-bold text-white">
@@ -552,14 +522,11 @@ export function Navbar({
                           }}
                           className="flex w-full items-center gap-2.5 p-3.5 text-left hover:bg-slate-800/70"
                         >
-                          <div
-                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
-                            style={{
-                              backgroundColor: p.avatarColor || "#53429b",
-                            }}
-                          >
-                            {p.name?.[0]?.toUpperCase() || "U"}
-                          </div>
+                          <UserAvatar
+                            user={p}
+                            sizeClass="h-8 w-8"
+                            textClass="text-xs"
+                          />
 
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center justify-between">

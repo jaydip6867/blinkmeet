@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
-import { apiRequest } from "../lib/api";
+import { apiRequest, resolveAssetUrl } from "../lib/api";
 import { UserLayout } from "../components/layouts/UserLayout";
 import { StatusBanner } from "../components/common/StatusBanner";
 
@@ -66,7 +66,7 @@ export function ProfilePage() {
 
   const [profileImage, setProfileImage] = useState(null);
   const [imagePreview, setImagePreview] = useState(
-    user?.avatarUrl || null
+    resolveAssetUrl(user?.avatarUrl) || null
   );
 
   const [friendCode, setFriendCode] = useState(

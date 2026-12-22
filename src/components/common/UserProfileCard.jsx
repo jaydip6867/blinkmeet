@@ -1,4 +1,5 @@
 import React from "react";
+import { resolveAssetUrl } from "../../lib/api";
 import { MapPin } from "lucide-react";
 
 import avatar1 from "../../assets/avtar/avatar1.png";
@@ -41,7 +42,8 @@ export function UserProfileCard({
   if (!person) return null;
   const location = [person.city, person.country].filter(Boolean).join(", ");
   const imageSrc =
-    person.avatarUrl || (person.avatar ? AVATARS[person.avatar] : null);
+    resolveAssetUrl(person.avatarUrl) ||
+    (person.avatar ? AVATARS[person.avatar] : null);
 
   return (
     <div

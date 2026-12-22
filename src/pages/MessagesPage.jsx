@@ -6,6 +6,8 @@ import { apiRequest } from "../lib/api";
 import { UserLayout } from "../components/layouts/UserLayout";
 import { ChatLayout } from "../components/chat/ChatLayout";
 import { ChatComposer } from "../components/chat/ChatControls";
+import { StatusBanner } from "../components/common/StatusBanner";
+import { UserAvatar } from "../components/common/UserAvatar";
 
 export function MessagesPage() {
   const { user, socket } = useAuth();
@@ -17,6 +19,7 @@ export function MessagesPage() {
   const [selectedPeerId, setSelectedPeerId] = useState(initialPeerId || "");
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
   const bottomRef = useRef(null);
 
   const loadMessages = useCallback(async () => {
@@ -77,6 +80,7 @@ export function MessagesPage() {
     e.preventDefault();
     const clean = text.trim();
     if (!clean || !selectedPeerId) return;
+    setError("");
     setSending(true);
     try {
       const res = await apiRequest("/messages", {
@@ -85,6 +89,8 @@ export function MessagesPage() {
       });
       setMessages((prev) => [...prev, res.message]);
       setText("");
+    } catch (err) {
+      setError(err.message || "Unable to send message right now.");
     } finally {
       setSending(false);
     }
@@ -95,6 +101,7 @@ export function MessagesPage() {
       title="Direct Messages"
       subtitle="Private conversations with BlinkMeet members."
     >
+      <StatusBanner type="error" message={error} className="mb-4" />
       {/* Mobile Peer Selector */}
       {peers.length > 0 && (
         <div className="mb-3 md:hidden">
@@ -135,12 +142,7 @@ export function MessagesPage() {
                       active ? "bg-slate-800" : "hover:bg-slate-800/50"
                     }`}
                   >
-                    <div
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-bold text-white"
-                      style={{ backgroundColor: p.avatarColor || "#53429b" }}
-                    >
-                      {p.name?.[0]?.toUpperCase() || "U"}
-                    </div>
+                    <UserAvatar user={p} sizeClass="h-10 w-10" />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
                         <span className="truncate text-sm font-semibold text-white">{p.name}</span>
@@ -163,12 +165,7 @@ export function MessagesPage() {
         header={
           selectedPeer ? (
             <div className="flex items-center gap-3">
-              <div
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-bold text-white"
-                style={{ backgroundColor: selectedPeer.avatarColor || "#53429b" }}
-              >
-                {selectedPeer.name?.[0]?.toUpperCase() || "U"}
-              </div>
+              <UserAvatar user={selectedPeer} sizeClass="h-9 w-9" />
               <div className="min-w-0">
                 <p className="truncate text-sm font-bold text-white">{selectedPeer.name}</p>
                 <p className="flex items-center gap-1 truncate text-xs text-slate-400">

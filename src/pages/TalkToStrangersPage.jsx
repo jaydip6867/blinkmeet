@@ -18,7 +18,7 @@ import {
 
 import { PublicLayout } from "../components/layouts/PublicLayout";
 import { useAuth } from "../context/AuthContext";
-import { apiRequest } from "../lib/api";
+import { apiRequest, resolveAssetUrl } from "../lib/api";
 
 export function TalkToStrangersPage() {
   const { user, onlineCount, socket } = useAuth();
@@ -353,7 +353,7 @@ export function TalkToStrangersPage() {
                       <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-violet-500/20 bg-violet-500/15 text-base font-bold text-violet-300">
                         {member.avatarUrl ? (
                           <img
-                            src={member.avatarUrl}
+                            src={resolveAssetUrl(member.avatarUrl)}
                             alt={member.name || "Member"}
                             className="h-full w-full rounded-full object-cover"
                           />

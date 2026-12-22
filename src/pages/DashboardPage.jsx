@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { UserLayout } from "../components/layouts/UserLayout";
+import { UserAvatar } from "../components/common/UserAvatar";
 
 export function DashboardPage() {
   const { user, onlineCount } = useAuth();
@@ -22,12 +23,13 @@ export function DashboardPage() {
       <div className="space-y-8">
         <div className="flex flex-col justify-between gap-6 rounded-2xl border border-slate-800 bg-gradient-to-r from-brand-900 to-slate-900 p-6 text-white sm:flex-row sm:items-center sm:p-8">
           <div className="flex items-center gap-4">
-            <div
-              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-white/20 text-xl font-extrabold text-white"
-              style={{ backgroundColor: user?.avatarColor || "#53429b" }}
-            >
-              {user?.name?.[0]?.toUpperCase() || "U"}
-            </div>
+            <UserAvatar
+              user={user}
+              sizeClass="h-14 w-14"
+              roundedClass="rounded-2xl"
+              textClass="text-xl font-extrabold"
+              className="border-2 border-white/20"
+            />
             <div>
               <h1 className="text-2xl font-bold">Welcome, {user?.name}</h1>
               <p className="mt-0.5 text-sm text-slate-300">

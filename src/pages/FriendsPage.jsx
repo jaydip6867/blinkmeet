@@ -21,14 +21,14 @@ import {
 } from "lucide-react";
 
 import { UserLayout } from "../components/layouts/UserLayout";
-import { apiRequest } from "../lib/api";
+import { apiRequest, resolveAssetUrl } from "../lib/api";
 
 function PersonAvatar({ person, size = "h-14 w-14" }) {
   return (
     <div className="relative shrink-0">
       {person?.avatarUrl ? (
         <img
-          src={person.avatarUrl}
+          src={resolveAssetUrl(person.avatarUrl)}
           alt={person.name || "Member"}
           className={`${size} rounded-2xl border border-white/10 object-cover`}
         />
@@ -273,9 +273,10 @@ function FriendsPage() {
     requestTab === "incoming" ? incoming : outgoing;
 
   const getRequestPerson = (request) =>
-    requestTab === "incoming"
+    request.user ||
+    (requestTab === "incoming"
       ? request.sender || request.from || {}
-      : request.recipient || request.to || {};
+      : request.recipient || request.to || {});
 
   const formatDate = (date) => {
     if (!date) return "";
